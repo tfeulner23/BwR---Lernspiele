@@ -15,16 +15,6 @@ Digitale Übungen für den BwR-Unterricht an der bayerischen Realschule.
 | [Sachmängel-Check](https://tfeulner23.github.io/BwR---Lernspiele/sachmaengel-check/) | 8 (II) | Prüfe deine fünf Buchungssätze zu Sachmängel-Gutschriften und sammle die Lösungsbuchstaben. |
 | [Courtline Factory](https://tfeulner23.github.io/BwR---Lernspiele/courtline-factory/) | 8 (II) | Plane monatliche, wöchentliche oder tägliche Lieferungen. Vergleiche Produktion, Lagerplatz und Liefer-/Zusatzlagerkosten; erlebe bei täglicher Lieferung einen möglichen Stau (50 % je Durchlauf). Ohne Anmeldung; Spielstand lokal im Browser. |
 
-## Leihverpackungen-Check: die fünf QR-Stationen
-
-Der Check gehört zum Arbeitsblatt „Leihverpackungen zurückgeben“. Die Aufgaben werden zuerst auf dem Arbeitsblatt gelöst. Jede Station prüft den zugehörigen Buchungssatz und gibt bei einer richtigen Lösung einen Buchstaben frei.
-
-- [Station 1](https://tfeulner23.github.io/BwR---Lernspiele/leihverpackungen-check/#1)
-- [Station 2](https://tfeulner23.github.io/BwR---Lernspiele/leihverpackungen-check/#2)
-- [Station 3](https://tfeulner23.github.io/BwR---Lernspiele/leihverpackungen-check/#3)
-- [Station 4](https://tfeulner23.github.io/BwR---Lernspiele/leihverpackungen-check/#4)
-- [Station 5](https://tfeulner23.github.io/BwR---Lernspiele/leihverpackungen-check/#5)
-
 Die Eingaben im Leihverpackungen- und Sachmängel-Check bleiben im Browser des jeweiligen Geräts gespeichert. Beim Abschluss-Check erfolgt nach Einrichtung des Lehrerzugangs eine zentrale Speicherung.
 
 Belegstapel: angepasste Unterrichtsvorlage aus [RSB Webapps](https://github.com/fbinder14/rsb-webapps). Alle Beispiele verwenden fiktive Unternehmens- und Familiendaten.
