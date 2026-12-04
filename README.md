@@ -14,6 +14,7 @@ Digitale Übungen für den BwR-Unterricht an der bayerischen Realschule.
 | [Rücksendung oder Preisnachlass?](https://tfeulner23.github.io/BwR---Lernspiele/sachmaengel-zuordnung/) | 8 (II) | Ordne acht Aussagen zu: Wird die Ware zurückgeschickt oder bleibt sie im Unternehmen? |
 | [Sachmängel-Check](https://tfeulner23.github.io/BwR---Lernspiele/sachmaengel-check/) | 8 (II) | Prüfe deine fünf Buchungssätze zu Sachmängel-Gutschriften und sammle die Lösungsbuchstaben. |
 | [Courtline Factory](https://tfeulner23.github.io/BwR---Lernspiele/courtline-factory/) | 8 (II) | Plane monatliche, wöchentliche oder tägliche Lieferungen. Vergleiche Produktion, Lagerplatz und Liefer-/Zusatzlagerkosten; erlebe bei täglicher Lieferung einen möglichen Stau (50 % je Durchlauf). Ohne Anmeldung; Spielstand lokal im Browser. |
+| [Zielharmonie und Zielkonflikt am Pausenkiosk](https://tfeulner23.github.io/BwR---Lernspiele/pausenkiosk-zielbeziehungen/) | 8 (II) | Ordne sieben Fälle zu Zielharmonie und Zielkonflikt. Mit direkter Rückmeldung und Prozentwertung. |
 
 Die Eingaben im Leihverpackungen- und Sachmängel-Check bleiben im Browser des jeweiligen Geräts gespeichert. Beim Abschluss-Check erfolgt nach Einrichtung des Lehrerzugangs eine zentrale Speicherung.
 
