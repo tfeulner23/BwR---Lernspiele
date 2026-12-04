@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zielharmonie und Zielkonflikt am Pausenkiosk</title>
+<style>
+:root{color-scheme:light;--ink:#172a2a;--sub:#465d5b;--green:#145b4e;--lime:#e0f2aa;--paper:#f3f6f1;--line:#c8d8cf;--white:#fff;--red:#9b3b32}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,sans-serif}
+button{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.5}
+button:focus-visible,summary:focus-visible{outline:3px solid #007d91;outline-offset:3px}
+[hidden]{display:none!important}
+header{background:#183a36;color:#fff}
+.inner{max-width:980px;margin:auto;padding:1rem clamp(1rem,4vw,2.4rem)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+.brand{font-weight:850;font-size:1.04rem;letter-spacing:.01em}
+.hero{padding-block:1.2rem 1.65rem}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2rem,6vw,3.8rem);letter-spacing:-.055em;line-height:1.07}
+h2{font-size:1.35rem;line-height:1.2}
+.hero p{margin-top:.65rem;color:#e3ede8;max-width:47rem}
+main.inner{padding-top:1.25rem;padding-bottom:2.5rem}
+.panel{padding:clamp(1rem,3vw,1.65rem);background:var(--white);border:1px solid var(--line);border-radius:1.15rem;box-shadow:0 6px 24px #172a2a08}
+.stack>*+*{margin-top:1rem}
+.help{color:var(--sub)}
+.primary,.secondary{padding:.62rem 1rem;border-radius:.65rem;font-weight:760;min-height:44px}
+.primary{color:#fff;background:var(--green);border:1px solid var(--green)}
+.secondary{color:var(--green);background:#fff;border:1px solid #8aaba0}
+#progress{font-size:.92rem;font-weight:750;color:var(--sub)}
+.pager{display:flex;gap:.38rem;flex-wrap:wrap}
+.pager button{min-width:40px;height:40px;border-radius:.6rem;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.pager button.done{background:#e2eee8}
+.pager button[aria-current=true]{border:2px solid var(--green);font-weight:850}
+.case-card{border:1px solid #c1d28c;border-radius:1rem;background:#f1f7df;padding:clamp(.85rem,3vw,1.3rem)}
+.case-card h2{margin-bottom:.55rem}
+.case-card p{max-width:46rem;font-size:clamp(1.05rem,2.5vw,1.25rem)}
+.drag-handle{display:inline-flex;align-items:center;gap:.4rem;margin-top:.85rem;padding:.38rem .65rem;border:1px solid #83965d;border-radius:.45rem;background:#fff;color:var(--ink);font-weight:720;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.dragging{cursor:grabbing!important}
+.ghost{position:fixed;z-index:10;pointer-events:none;padding:.46rem .8rem;border-radius:.5rem;background:var(--green);color:white;box-shadow:0 4px 14px #0003;transform:translate(-50%,-115%)}
+.zones,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.zone{min-height:4.2rem;padding:.62rem .4rem;border:2px dashed #6e9287;border-radius:.75rem;color:#173c36;background:#f8faf8;font-weight:820;overflow-wrap:anywhere}
+.zone[aria-pressed=true],.zone.hover{border:2px solid var(--green);background:#d9ede5}
+.zone[aria-disabled=true]{cursor:default}
+.feedback{border-radius:.7rem;padding:.7rem .9rem;border:1px solid var(--line);border-left-width:4px}
+.feedback.correct{background:#edf6ec;border-color:#62937a}
+.feedback.incorrect{background:#fbefed;border-color:#b76154}
+.feedback p{margin-top:.2rem}
+#feedback:empty{margin-top:0}
+.zone .selected{display:block;font-size:.81rem}
+.actions{display:flex;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+.stat{background:#eff5ed;padding:.7rem .9rem;border-radius:.65rem}
+.stat strong{display:block;font-size:1.55rem}
+.ok{color:var(--green);font-weight:760}
+.wrong{color:var(--red);font-weight:760}
+ol{padding-left:1.55rem;margin-bottom:0}
+li+li{margin-top:.8rem}
+li p{margin-top:.2rem}
+summary{cursor:pointer;font-weight:700}
+@media(max-width:390px){.pager button{min-width:34px}.zone{font-size:.94rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top inner">
+    <span class="brand">Pausenkiosk · BwR</span>
+  </div>
+  <div class="hero inner">
+    <h1>Zielbeziehungen</h1>
+    <p>Herr und Frau Müller haben Pläne für ihren Pausenkiosk. Entscheide, ob sich die Ziele gegenseitig unterstützen oder im Weg stehen.</p>
+  </div>
+</header>
+<main class="inner">
+  <section id="player">
+    <section id="start" class="panel stack" aria-labelledby="start-title">
+      <h2 id="start-title">Bereit für sieben Fälle?</h2>
+      <p class="help">Pro richtiger Zuordnung bekommst du einen Punkt. Deine erste Wahl pro Fall zählt. Anschließend siehst du sofort die Lösung mit einer kurzen Begründung.</p>
+      <button id="begin" type="button" class="primary">Spiel starten</button>
+    </section>
+    <section id="game" class="panel stack" aria-label="Fälle zuordnen" hidden>
+      <div id="progress" aria-live="polite"></div>
+      <div id="pager" class="pager" aria-label="Fälle"></div>
+      <article class="case-card" aria-labelledby="case-title">
+        <h2 id="case-title" tabindex="-1"></h2>
+        <p id="case-text"></p>
+        <span id="handle" class="drag-handle" aria-hidden="true">⠿ Fall ziehen</span>
+      </article>
+      <p id="drag-instructions" class="help">Ziehe den Fall in ein Feld oder tippe direkt auf das passende Feld.</p>
+      <div class="zones">
+        <button class="zone" type="button" data-choice="H" aria-pressed="false">Zielharmonie<span class="selected" hidden>Ausgewählt</span></button>
+        <button class="zone" type="button" data-choice="K" aria-pressed="false">Zielkonflikt<span class="selected" hidden>Ausgewählt</span></button>
+      </div>
+      <div id="feedback" aria-live="polite" aria-atomic="true"></div>
+      <div class="actions">
+        <button id="back" class="secondary" type="button">Zurück</button>
+        <button id="next" class="primary" type="button">Nächster Fall</button>
+        <button id="finish" class="primary" type="button" hidden>Ergebnis anzeigen</button>
+      </div>
+    </section>
+    <section id="result" class="panel stack" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" tabindex="-1">Dein Ergebnis</h2>
+      <div class="stats">
+        <div class="stat"><strong id="points"></strong>Punkte</div>
+        <div class="stat"><strong id="rate"></strong><span id="goal"></span></div>
+      </div>
+      <details><summary>Lösungen und Begründungen ansehen</summary><ol id="review"></ol></details>
+      <button id="restart" class="secondary" type="button">Noch einmal spielen</button>
+    </section>
+  </section>
+</main>
+<script>
+'use strict';
+
+const cases = [
+  { title: 'Auswahl und Stammkundschaft', answer: 'H',
+    text: 'Herr und Frau Müller wollen, dass die Schülerinnen und Schüler mit der Auswahl am Kiosk zufriedener sind. Zugleich möchten sie mehr Stammkunden gewinnen.',
+    why: 'Wer mit der Auswahl zufrieden ist, kommt eher wieder. Eine höhere Kundenzufriedenheit kann also die Kundenbindung stärken.' },
+  { title: 'Croissant und Preis', answer: 'K',
+    text: 'Die Müllers möchten den Preis der Pistaziencroissants senken. Gleichzeitig wollen sie pro verkauftem Croissant mehr verdienen. Die Kosten pro Stück bleiben gleich.',
+    why: 'Bei gleichbleibenden Stückkosten bleibt bei einem niedrigeren Preis pro verkauftem Croissant weniger übrig.' },
+  { title: 'Öffnungszeiten und Personal', answer: 'K',
+    text: 'Der Kiosk soll direkt nach Schulschluss öffnen und abends weiterhin geöffnet bleiben. Dafür wären zusätzliche bezahlte Arbeitsstunden nötig. Gleichzeitig möchten die Müllers die Personalkosten senken. Der Stundenlohn und alle übrigen Arbeitszeiten bleiben gleich.',
+    why: 'Die zusätzlichen bezahlten Arbeitsstunden erhöhen die Personalkosten und erschweren das Sparziel.' },
+  { title: 'Snacks und Umsatz', answer: 'H',
+    text: 'Herr Müller möchte pro Woche mehr belegte Semmeln zum bisherigen Stückpreis verkaufen. Gleichzeitig soll der Wochenumsatz mit genau diesen Semmeln steigen.',
+    why: 'Wenn der Kiosk bei gleichem Stückpreis mehr belegte Semmeln verkauft, steigt der Umsatz mit diesen Semmeln.' },
+  { title: 'Ein Aushang in der Schule', answer: 'H',
+    text: 'Mit einem Aushang wollen die Müllers den Pausenkiosk in der Schule bekannter machen. Sie möchten dadurch mehr Schülerinnen und Schüler als Kundschaft gewinnen.',
+    why: 'Wenn mehr Schülerinnen und Schüler den Kiosk kennen, kommen auch mehr von ihnen als Kundschaft infrage.' },
+  { title: 'Obstsalat und Reste', answer: 'K',
+    text: 'Die Müllers möchten weniger fertigen Obstsalat wegwerfen. Zugleich wollen sie in jedem Fall jeden Nachmittag mehr Becher vorbereiten. Laut ihren Aufzeichnungen bleibt schon jetzt täglich Obstsalat übrig. Sie rechnen mit gleich vielen Käufen.',
+    why: 'Wenn der Kiosk bei unverändertem Absatz noch mehr Becher vorbereitet, bleibt voraussichtlich mehr Obstsalat übrig.' },
+  { title: 'Bestellmenge und Gewinn', answer: 'H',
+    text: 'Frau Müller passt die Bestellmenge der Semmeln an, um die Einkaufskosten für unverkaufte Semmeln zu senken. Bei unveränderten Einnahmen und sonstigen Kosten soll zugleich der Gewinn steigen.',
+    why: 'Wenn bei unveränderten Einnahmen und sonstigen Kosten die Einkaufskosten sinken, steigt der Gewinn.' }
+];
+
+const lookup = id => document.getElementById(id);
+const zones = [...document.querySelectorAll('.zone')];
+let currentCase = 0;
+let picks = [];
+
+function solutionName(answer) {
+  return answer === 'H' ? 'Zielharmonie' : 'Zielkonflikt';
+}
+
+function showPlayerStage(stage) {
+  for (const id of ['start', 'game', 'result']) lookup(id).hidden = stage !== id;
+}
+
+function renderCase(focus = false) {
+  const item = cases[currentCase];
+  lookup('progress').textContent = `Fall ${currentCase + 1} von ${cases.length} · ${picks.filter(Boolean).length} zugeordnet`;
+  lookup('case-title').textContent = item.title;
+  lookup('case-text').textContent = item.text;
+
+  const picked = picks[currentCase];
+  const answered = Boolean(picked);
+  const firstOpen = picks.findIndex(pick => !pick);
+  [...lookup('pager').children].forEach((button, index) => {
+    button.classList.toggle('done', !!picks[index]);
+    button.disabled = firstOpen !== -1 && index > firstOpen;
+    button.setAttribute('aria-current', String(index === currentCase));
+    button.setAttribute('aria-label', `Fall ${index + 1}${picks[index] ? ', beantwortet' : ''}`);
+  });
+  for (const zone of zones) {
+    const selected = picked === zone.dataset.choice;
+    zone.setAttribute('aria-pressed', String(selected));
+    zone.setAttribute('aria-disabled', String(answered));
+    zone.querySelector('.selected').hidden = !selected;
+  }
+  lookup('handle').hidden = answered;
+  lookup('drag-instructions').hidden = answered;
+  lookup('back').disabled = currentCase === 0;
+  lookup('next').disabled = !answered;
+  lookup('next').hidden = currentCase === cases.length - 1;
+  lookup('finish').hidden = currentCase !== cases.length - 1 || firstOpen !== -1;
+
+  const feedback = lookup('feedback');
+  feedback.replaceChildren();
+  feedback.className = '';
+  if (answered) {
+    const correct = picked === item.answer;
+    const message = document.createElement('strong');
+    const reason = document.createElement('p');
+    message.textContent = correct
+      ? `Richtig. ${solutionName(item.answer)}.`
+      : `Das war falsch. Richtig ist ${solutionName(item.answer)}.`;
+    reason.textContent = item.why;
+    feedback.className = correct ? 'feedback correct' : 'feedback incorrect';
+    feedback.append(message, reason);
+  }
+  if (focus) lookup('case-title').focus();
+}
+
+function assign(category) {
+  if (picks[currentCase]) return;
+  picks[currentCase] = category;
+  renderCase();
+}
+
+function goTo(index) {
+  currentCase = index;
+  renderCase(true);
+}
+
+function startRound() {
+  picks = Array(cases.length).fill('');
+  showPlayerStage('game');
+  goTo(0);
+}
+
+function resultView() {
+  if (!picks.every(Boolean)) return;
+  const count = cases.filter((item, index) => item.answer === picks[index]).length;
+  lookup('points').textContent = `${count} von ${cases.length}`;
+  lookup('rate').textContent = `${Math.round(count * 100 / cases.length)} %`;
+  lookup('goal').textContent = count * 100 >= 70 * cases.length ? '70 % erreicht' : 'Unter 70 %';
+  lookup('review').parentElement.open = false;
+
+  const items = cases.map((item, index) => {
+    const li = document.createElement('li');
+    const heading = document.createElement('strong');
+    const status = document.createElement('span');
+    const why = document.createElement('p');
+    const correct = picks[index] === item.answer;
+    heading.textContent = item.title + ' · ';
+    status.textContent = `${solutionName(item.answer)} (${correct ? 'richtig' : 'falsch, −1 Punkt'})`;
+    status.className = correct ? 'ok' : 'wrong';
+    why.textContent = item.why;
+    li.append(heading, status, why);
+    return li;
+  });
+  lookup('review').replaceChildren(...items);
+  showPlayerStage('result');
+  lookup('result-title').focus();
+}
+
+let drag;
+const handle = lookup('handle');
+
+function targetZone(event) {
+  return document.elementFromPoint(event.clientX, event.clientY)?.closest('.zone');
+}
+
+handle.addEventListener('pointerdown', event => {
+  if (picks[currentCase] || !event.isPrimary || event.button !== 0) return;
+  event.preventDefault();
+  handle.setPointerCapture(event.pointerId);
+  const ghost = document.createElement('span');
+  ghost.className = 'ghost';
+  ghost.setAttribute('aria-hidden', 'true');
+  ghost.textContent = `Fall ${currentCase + 1}`;
+  document.body.append(ghost);
+  drag = { id: event.pointerId, ghost };
+  handle.classList.add('dragging');
+  moveDrag(event);
+});
+
+function moveDrag(event) {
+  if (drag?.id !== event.pointerId) return;
+  drag.ghost.style.left = `${event.clientX}px`;
+  drag.ghost.style.top = `${event.clientY}px`;
+  const target = targetZone(event);
+  for (const zone of zones) zone.classList.toggle('hover', zone === target);
+}
+
+function endDrag(event) {
+  if (drag?.id !== event.pointerId) return;
+  const target = event.type === 'pointerup' ? targetZone(event) : null;
+  drag.ghost.remove();
+  drag = null;
+  handle.classList.remove('dragging');
+  for (const zone of zones) zone.classList.remove('hover');
+  if (target) assign(target.dataset.choice);
+}
+
+handle.addEventListener('pointermove', moveDrag);
+handle.addEventListener('pointerup', endDrag);
+handle.addEventListener('pointercancel', endDrag);
+handle.addEventListener('lostpointercapture', endDrag);
+
+for (const zone of zones) zone.addEventListener('click', () => assign(zone.dataset.choice));
+
+cases.forEach((item, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = index + 1;
+  button.addEventListener('click', () => goTo(index));
+  lookup('pager').append(button);
+});
+
+lookup('begin').addEventListener('click', startRound);
+lookup('restart').addEventListener('click', startRound);
+lookup('back').addEventListener('click', () => goTo(currentCase - 1));
+lookup('next').addEventListener('click', () => goTo(currentCase + 1));
+lookup('finish').addEventListener('click', resultView);
+</script>
+</body>
+</html>
