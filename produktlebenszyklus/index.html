@@ -295,9 +295,13 @@ function svgCurve() {
       <line x1="${x}" y1="11" x2="${x}" y2="141" class="divider"/>
       ${state.mode==='explore' ? `<rect x="${x}" y="11" width="118" height="130" class="plot-hit" data-phase="${i}"/>` : ''}`;
   }).join('');
-  return `<svg viewBox="0 0 760 150" role="img" aria-label="Absatzkurve. Erst kein Absatz, dann langsam und später stark steigend, mit einem Hochpunkt in der Sättigung und fallendem Absatz in der Degeneration.">
+  return `<svg viewBox="0 -17 760 185" role="img" aria-label="Absatzkurve mit Absatz auf der senkrechten Achse und Zeit auf der waagerechten Achse. Erst kein Absatz, dann langsam und später stark steigend, mit einem Hochpunkt in der Sättigung und fallendem Absatz in der Degeneration.">
     ${divisions}<path d="M26 139H739 M26 141V10" class="axis"/>
     <path d="M144 131 C190 129 222 128 262 121 C310 114 347 103 380 85 C430 54 459 31 498 25 C532 18 564 18 616 30 C662 42 699 68 734 96" class="sales"/>
+    <g fill="#415567" font-size="17" font-weight="700" pointer-events="none" aria-hidden="true">
+      <text x="26" y="2">Absatz</text>
+      <text x="739" y="160" text-anchor="end">Zeit</text>
+    </g>
   </svg>`;
 }
 
