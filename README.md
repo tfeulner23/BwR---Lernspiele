@@ -11,10 +11,12 @@ Digitale Übungen für den BwR-Unterricht an der bayerischen Realschule.
 | [Angebotsstapel](https://tfeulner23.github.io/BwR---Lernspiele/angebotsstapel/) | 8 (II) | Untersuche fünf Angebote an Courtline und finde Angaben zu Preisen, Rabatten, Skonto und Lieferung. |
 | [Werkstoff-Check](https://tfeulner23.github.io/BwR---Lernspiele/werkstoff-check/) | 8 (II) | Ordne Werkstoffe zu und bestimme die passenden Bezugskostenkonten. Mit freiwilliger Zusatzrunde. |
 | [Leihverpackungen-Check](https://tfeulner23.github.io/BwR---Lernspiele/leihverpackungen-check/) | 8 (II) | Kontrolliere fünf Buchungssätze an den QR-Stationen. Richtige Lösungen geben dir die Buchstaben für das Lösungswort. |
-| [Rücksendung oder Preisnachlass?](https://tfeulner23.github.io/BwR---Lernspiele/sachmaengel-zuordnung/) | 8 (II) | Ordne acht Aussagen zu: Wird die Ware zurückgeschickt oder bleibt sie im Unternehmen? |
+| [Sachmängel-Zuordnung: Rücksendung oder Preisnachlass?](https://tfeulner23.github.io/BwR---Lernspiele/sachmaengel-zuordnung/) | 8 (II) | Ordne acht Aussagen zu: Wird die Ware zurückgeschickt oder bleibt sie im Unternehmen? |
 | [Sachmängel-Check](https://tfeulner23.github.io/BwR---Lernspiele/sachmaengel-check/) | 8 (II) | Prüfe deine fünf Buchungssätze zu Sachmängel-Gutschriften und sammle die Lösungsbuchstaben. |
 | [Courtline Factory](https://tfeulner23.github.io/BwR---Lernspiele/courtline-factory/) | 8 (II) | Plane monatliche, wöchentliche oder tägliche Lieferungen. Vergleiche Produktion, Lagerplatz und Liefer-/Zusatzlagerkosten; erlebe bei täglicher Lieferung einen möglichen Stau (50 % je Durchlauf). Ohne Anmeldung; Spielstand lokal im Browser. |
 | [Zielharmonie und Zielkonflikt am Pausenkiosk](https://tfeulner23.github.io/BwR---Lernspiele/pausenkiosk-zielbeziehungen/) | 8 (II) | Ordne sieben Fälle zu Zielharmonie und Zielkonflikt. Mit direkter Rückmeldung und Prozentwertung. |
+| [Courtline-Rezensionen](https://tfeulner23.github.io/BwR---Lernspiele/courtline-rezensionen/) | 8 (II) | Lies acht Kundenrezensionen zum Courtline-Schläger und filtere die Bewertungen nach Sternen. |
+| [Courtline RALLY – Produktlebenszyklus](https://tfeulner23.github.io/BwR---Lernspiele/produktlebenszyklus/) | 8 (II) | Erkunde die sechs Phasen am Beispiel des RALLY und prüfe dein Wissen im digitalen Check. |
 
 Die Eingaben im Leihverpackungen- und Sachmängel-Check bleiben im Browser des jeweiligen Geräts gespeichert. Beim Abschluss-Check erfolgt nach Einrichtung des Lehrerzugangs eine zentrale Speicherung.
 
