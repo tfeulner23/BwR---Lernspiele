@@ -17,6 +17,7 @@ Digitale Übungen für den BwR-Unterricht an der bayerischen Realschule.
 | [Zielharmonie und Zielkonflikt am Pausenkiosk](https://tfeulner23.github.io/BwR---Lernspiele/pausenkiosk-zielbeziehungen/) | 8 (II) | Ordne sieben Fälle zu Zielharmonie und Zielkonflikt. Mit direkter Rückmeldung und Prozentwertung. |
 | [Courtline-Rezensionen](https://tfeulner23.github.io/BwR---Lernspiele/courtline-rezensionen/) | 8 (II) | Lies acht Kundenrezensionen zum Courtline-Schläger und filtere die Bewertungen nach Sternen. |
 | [Courtline RALLY – Produktlebenszyklus](https://tfeulner23.github.io/BwR---Lernspiele/produktlebenszyklus/) | 8 (II) | Erkunde die sechs Phasen am Beispiel des RALLY und prüfe dein Wissen im digitalen Check. |
+| [Courtline – Portfolio-Check](https://tfeulner23.github.io/BwR---Lernspiele/portfolio-check/) | 8 (II) | Produktpolitik: Ordne sechs Fälle in die BCG-Matrix ein und begründe deine Entscheidungen. |
 
 Die Eingaben im Leihverpackungen- und Sachmängel-Check bleiben im Browser des jeweiligen Geräts gespeichert. Beim Abschluss-Check erfolgt nach Einrichtung des Lehrerzugangs eine zentrale Speicherung.
 
