@@ -18,6 +18,7 @@ Digitale Übungen für den BwR-Unterricht an der bayerischen Realschule.
 | [Courtline-Rezensionen](https://tfeulner23.github.io/BwR---Lernspiele/courtline-rezensionen/) | 8 (II) | Lies acht Kundenrezensionen zum Courtline-Schläger und filtere die Bewertungen nach Sternen. |
 | [Courtline RALLY – Produktlebenszyklus](https://tfeulner23.github.io/BwR---Lernspiele/produktlebenszyklus/) | 8 (II) | Erkunde die sechs Phasen am Beispiel des RALLY und prüfe dein Wissen im digitalen Check. |
 | [Courtline – Portfolio-Check](https://tfeulner23.github.io/BwR---Lernspiele/portfolio-check/) | 8 (II) | Produktpolitik: Ordne sechs Fälle in die BCG-Matrix ein und begründe deine Entscheidungen. |
+| [Courtline – Programmgestaltung](https://tfeulner23.github.io/BwR---Lernspiele/programmgestaltung/) | 8 (II) | Produktpolitik: vier QR-Stationen mit den Plakaten aus dem Unterricht. |
 | [Courtline – Preiswerkstatt](https://tfeulner23.github.io/BwR---Lernspiele/preiswerkstatt/) | 8 (II) | Preispolitik: Erkunde drei Preisstrategien für den RALLY 2.0 und kombiniere sie in zwei Bonusfällen. |
 
 Die Eingaben im Leihverpackungen- und Sachmängel-Check bleiben im Browser des jeweiligen Geräts gespeichert. Beim Abschluss-Check erfolgt nach Einrichtung des Lehrerzugangs eine zentrale Speicherung.
