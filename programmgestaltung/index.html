@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Courtline · Programmgestaltung</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f5;color:#0b233c;font:18px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:820px;margin:0 auto;padding:18px}header{background:#0b233c;color:white;border-bottom:4px solid #d7fa47}nav{display:flex;align-items:center;justify-content:space-between;max-width:820px;padding:13px 20px;margin:auto}strong{font:bold italic 22px Arial;letter-spacing:-1px}strong:before{content:'◍';color:#d7fa47;margin-right:6px}nav a{color:white;font-size:16px;padding:10px}h1{font-size:clamp(26px,4vw,36px);line-height:1.12;margin:7px 0 12px;letter-spacing:-.7px}h2{font-size:clamp(21px,3vw,27px);line-height:1.23;margin:8px 0 15px}p{margin:8px 0 14px}small{font-size:13px;font-weight:bold;letter-spacing:1.3px;text-transform:uppercase}.banner{background:var(--p);color:var(--c);padding:19px 24px;border-radius:20px;position:relative;overflow:hidden}.banner:after{content:'';position:absolute;border:2px solid currentColor;width:190px;height:190px;right:-100px;top:-40px;border-radius:50%;opacity:.13;pointer-events:none}.banner p{margin:0;font-size:16px}article{background:white;border-radius:20px;padding:clamp(16px,3vw,27px);margin-top:14px;box-shadow:0 6px 25px #0b233c09}button,.tile{display:block;width:100%;text-align:left;padding:14px 16px;background:white;border:2px solid #dfe6eb;border-radius:13px;margin:9px 0;font:inherit;color:inherit;cursor:pointer;min-height:51px;touch-action:manipulation;text-decoration:none}button:active,button[aria-pressed=true]{border-color:var(--c);background:var(--p);color:var(--c)}button:focus-visible,a:focus-visible{outline:3px solid #1661d1}button:disabled{cursor:default}button.right,.yes{background:#e2f6eb;border-color:#207456;color:#115e40}button.wrong,.no{background:#fff0df;border-color:#ac5016;color:#823d09}.cta{font-weight:bold;text-align:center;background:#d7fa47;border-color:#d7fa47;color:#0b233c}.steps,.pair,.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.steps{margin:0 0 16px}.steps span{background:#e4eaef;border-radius:20px;height:7px}.steps .on{background:var(--c)}.pair,.tiles{grid-template-columns:1fr 1fr}.pair button{font-size:16px;text-align:center;padding:9px;margin:5px 0}.row{margin:9px 0}.tile{background:var(--p);color:var(--c);border:0;font-weight:bold;margin:0;min-height:125px}.tile b{display:block;font-size:30px}.yes,.no{padding:10px 14px;margin-top:12px;border-radius:10px;font-size:16px}dt{font-weight:bold;font-size:15px;color:var(--c)}dd{margin:2px 0 16px;font-size:21px}footer{font-size:13px;text-align:center;margin:20px;color:#506577}.minor{border:0;text-align:center;text-decoration:underline;background:none;font-size:15px} @media(max-width:500px){main{padding:10px}body{font-size:16px}.tiles{grid-template-columns:1fr}.tile{min-height:0}.tile b{display:inline;margin-right:8px;font-size:20px}.banner{padding:15px}h1{overflow-wrap:anywhere}}
+</style>
+<header><nav><strong>COURTLINE</strong><a href="#start">Alle Stationen</a></nav></header>
+<main id="box"></main><footer>BwR 8 · Fiktive Unternehmensfälle · Keine Anmeldung</footer>
+<script>
+const data=[
+['Platz im Lager','Verkaufsbericht','#923d24','#ffe9de',
+['Wie viele Schläger des Modells V1 hat Courtline im November verkauft?',['18 Stück','9 Stück','32 Stück'],1,'Lies die November-Spalte in der Zeile V1.','Nur neun Stück. Prüft jetzt auch die Entwicklung des LIGHT.'],
+['Welche Absatzreihe gehört zu welchem Modell?',['32 → 18 → 9','26 → 35 → 48'],['Padel LIGHT','Padel V1'],[1,0],'Lest die Tabelle von September bis November.','Der Absatz des V1 fällt, der des LIGHT steigt.'],
+['Der V1 verursacht seit Monaten Verluste. Welche Entscheidung verhindert weitere Verluste mit diesem Modell?',['V1 zusätzlich in Rot herstellen.','LIGHT aus dem Programm nehmen.','Produktion und Verkauf des V1 einstellen.'],2,'Bei welchem Modell erwartet die Buchhaltung auch künftig Verluste?','Ihr entfernt gezielt das verlustbringende Modell aus dem Angebot.'],
+['Produkteliminierung','Ein Produkt wird vom Markt genommen.','Weitere Verluste vermeiden.']],
+['Ein anderer Ball','E-Mail aus dem Verein','#09665c','#dbf4ea',
+['Wie viele Kinder nennt der Trainer in der E-Mail?',['16','24','12'],0,'Sucht die Zahl im ersten Satz des Trainers.','Der Trainer braucht für seine Gruppe einen langsameren Tennisball.'],
+['Ordnet die beiden Ideen aus der Entwicklungsnotiz zu.',['Projekt K7','Projekt T4'],['Schläger','Lernball'],[1,0],'Lest die Projektkürzel neben den Entwürfen.','K7 ist ein Lernball. T4 verändert einen bereits bekannten Schläger.'],
+['Was erfüllt den Vereinswunsch und ist für Courtline ein völlig neues Produkt?',['Den RALLY anders lackieren.','Erstmals einen eigenen langsam fliegenden Tennislernball entwickeln.','Den RALLY zusätzlich mit schmalem Griff anbieten.'],1,'Was fehlt im bisherigen Tennisprogramm vollständig?','Mit dem neuen Ball erreicht Courtline Kinder, die gerade Tennis lernen.'],
+['Produktinnovation','Ein völlig neues Produkt kommt auf den Markt.','Neue Zielgruppen ansprechen.']],
+['Zwei Wünsche','Testprotokoll','#394d99','#e8ecff',
+['Wie schwer ist der leichtere Schläger laut Testprotokoll?',['300 g','285 g','265 g'],2,'Vergleicht die beiden Gewichtsangaben im Protokoll.','Der leichtere Entwurf wiegt 265 g.'],
+['Wer bevorzugt welches Gewicht?',['Team Nord','Team Süd'],['265 g','300 g'],[1,0],'Schaut auf die beiden Aussagen der Testteams.','Nord will das bisherige Gewicht, Süd den leichteren Schläger.'],
+['Wie lässt sich beiden Gruppen gleichzeitig ein passendes Angebot machen?',['Beide Gewichte parallel anbieten.','Nur den leichteren RALLY verkaufen.','Nur den bisherigen RALLY behalten.'],0,'Welche Auswahl braucht ihr, damit kein Team auf seinen Wunsch verzichten muss?','Das bisherige Modell bleibt, eine zweite Variante kommt dazu.'],
+['Produktdifferenzierung','Mehrere Varianten desselben Produkts werden gleichzeitig angeboten.','Verschiedene Zielgruppen erreichen.']],
+['Mehr Halt','Kundenservice','#79500a','#fff2ca',
+['Wie viele Testpersonen melden das gleiche Problem mit dem Griff?',['5 von 10','8 von 10','10 von 10'],1,'Schaut in die Auswertung unter den Rezensionen.','Die Rückmeldungen zeigen, was sich am LIGHT ändern muss.'],
+['Welche Beobachtung passt zu welcher Rezension?',['Rezension 41','Rezension 58'],['Gewicht passt','Griff rutscht'],[1,0],'Vergleicht die Nummern direkt über den Zitaten.','Der Griff stört. Das Gewicht soll bleiben.'],
+['Was passt zum Fertigungsauftrag und zu den Kundenwünschen?',['Alten und neuen Griff parallel anbieten.','Den LIGHT ganz streichen.','Nur noch den LIGHT mit rutschfestem Griff fertigen und anbieten.'],2,'Beachtet, wie viele Ausführungen nach der Umstellung bleiben dürfen.','Der LIGHT bleibt im Programm. Die neue Ausführung ersetzt die bisherige.'],
+['Produktvariation','Eine veränderte Ausführung ersetzt die bisherige.','Auf veränderte Kundenwünsche reagieren.']]
+];
+const box=document.querySelector('main'),letters='ABCD',state={};let k,s,d;
+function color(i){return '--c:'+data[i][2]+';--p:'+data[i][3]}
+function draw(){
+k=location.hash.slice(1).toUpperCase();let i=letters.indexOf(k);window.scrollTo(0,0);
+if(k.length!==1||i<0){box.innerHTML='<article><small>Produktteam · Partnerarbeit</small><h1>Vier Stationen</h1><p>Beginnt am zugeteilten Plakat. Löst gemeinsam die Aufgaben und schreibt beide die Ergebnisse auf. Wählt danach eine freie Station.</p><div class="tiles">'+data.map((v,j)=>'<a class="tile" style="'+color(j)+'" href="#'+letters[j]+'"><b>'+letters[j]+'</b>'+v[0]+' '+(state[letters[j]]?.step===3?'✓':'')+'</a>').join('')+'</div><p>Für die Fragen braucht ihr die Angaben auf den Plakaten.</p></article>';return}
+d=data[i];s=state[k]??={step:0};box.style.cssText=color(i);
+box.innerHTML='<div class="banner"><small>Station '+k+' / '+d[1]+'</small><h1>'+d[0]+'</h1><p>Partnerarbeit · Eine Person liest am Plakat, die andere bedient das iPad.</p></div><article></article>';
+let a=box.querySelector('article');
+if(s.step===3){a.innerHTML='<small>✓ 3 von 3 richtig · Zeile '+k+'</small><h2>Jetzt schreibt jeder selbst.</h2><dl>'+d[7].map((v,j)=>'<dt>'+['Fachbegriff','Änderung','Ziel'][j]+'</dt><dd>'+v+'</dd>').join('')+'</dl><p>Wählt eine freie Station und tauscht die Rollen. Schon alle vier geschafft? Geht zurück an euren Platz.</p><a class="tile cta" style="min-height:0" href="#start">Zur Übersicht</a><button class="minor">Diese Station neu starten</button>';a.querySelector('button').onclick=()=>{s.step=0;draw()};return}
+let q=d[4+s.step],match=s.step===1,selected=[],locked=false;
+a.innerHTML='<div class="steps">'+[0,1,2].map(j=>'<span class="'+(j<=s.step?'on':'')+'"></span>').join('')+'</div><small>'+['1 / 3 · Am Plakat nachlesen','2 / 3 · Zuordnen','3 / 3 · Entscheiden'][s.step]+'</small><h2>'+q[0]+'</h2><div id="options"></div><div role="status"></div><button class="cta" id="check">Prüfen</button>';
+let next=a.querySelector('#check'),msg=a.querySelector('[role=status]'),opts=a.querySelector('#options');
+let groups=(match?q[1]:['']).map((item,j)=>{
+ let row=document.createElement('div');row.className='row';row.textContent=item;opts.append(row);let list=document.createElement('div');if(match)list.className='pair';row.append(list);
+ return q[match?2:1].map((v,h)=>{let b=document.createElement('button');b.textContent=v;b.setAttribute('aria-pressed','false');list.append(b);b.onclick=()=>{if(locked)return;selected[j]=h;groups[j].forEach((el,n)=>{el.setAttribute('aria-pressed',String(n===h));el.className='' });msg.textContent='';msg.className=''};return b})
+});
+next.onclick=()=>{
+if(locked){s.step++;draw();return}
+let answers=match?q[3]:[q[2]];
+if(answers.some((v,j)=>selected[j]===undefined)){msg.className='no';msg.textContent='Trefft für jede Zeile eine Auswahl.';return}
+locked=answers.every((v,j)=>v===selected[j]);
+answers.forEach((v,j)=>groups[j][selected[j]].className=v===selected[j]?'right':'wrong');
+msg.className=locked?'yes':'no';msg.textContent=(locked?'Richtig! ':'Tipp · ')+q[locked?q.length-1:q.length-2];
+if(locked){groups.flat().forEach(b=>b.disabled=true);next.textContent=s.step===2?'Eintrag anzeigen':'Weiter'}else next.textContent='Noch einmal prüfen';
+next.scrollIntoView({block:'nearest'});
+}
+}
+window.onhashchange=draw;draw();
+</script></html>
